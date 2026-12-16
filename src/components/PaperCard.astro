@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tags from './Tags.astro';
+import { urlFor } from '../lib/content';
+
+interface Props {
+  paper: CollectionEntry<'papers'>;
+}
+
+const { paper } = Astro.props;
+const { title, authors, venue, year, link, tags, status } = paper.data;
+---
+
+<div class="paper-card">
+  <div>
+    <span class={`status-badge ${status}`}>{status}</span>
+  </div>
+  <h3>{title}</h3>
+  <p class="paper-meta">{authors} &middot; {venue} {year}</p>
+  <Tags tags={tags} />
+  <div class="paper-links">
+    {link && <a href={link} target="_blank" rel="noopener">Paper</a>}
+    <a href={urlFor(paper)}>Notes &rarr;</a>
+  </div>
+</div>

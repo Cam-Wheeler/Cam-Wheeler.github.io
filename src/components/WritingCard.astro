@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tags from './Tags.astro';
+import { formatMonth, urlFor } from '../lib/content';
+
+interface Props {
+  piece: CollectionEntry<'writing'>;
+}
+
+const { piece } = Astro.props;
+const { title, type, status, date, venue, tags } = piece.data;
+---
+
+<div class="project-card">
+  <div>
+    {/* Astro drops whitespace between lines, so the space between badges is explicit. */}
+    <span class="tag">{type}</span>{' '}
+    {status && <span class={`status-badge ${status}`}>{status}</span>}
+  </div>
+  <h3>{title}</h3>
+  <p class="paper-meta">{formatMonth(date)}{venue && <> &middot; {venue}</>}</p>
+  <Tags tags={tags} />
+  <div class="project-links">
+    <a href={urlFor(piece)}>Read &rarr;</a>
+  </div>
+</div>

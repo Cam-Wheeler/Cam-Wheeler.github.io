@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tags from './Tags.astro';
+import { countParts, getSeriesParts, urlFor } from '../lib/content';
+
+interface Props {
+  series: CollectionEntry<'series'>;
+}
+
+const { series } = Astro.props;
+const { title, description, tags } = series.data;
+const parts = await getSeriesParts(series.id);
+---
+
+<div class="project-card">
+  <div>
+    {/* Astro drops whitespace between lines, so the space between badges is explicit. */}
+    <span class="tag">project</span>{' '}
+    <span class="paper-meta">{countParts(parts.length)}</span>
+  </div>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <Tags tags={tags} />
+  <div class="project-links">
+    <a href={urlFor(series)}>Read the series &rarr;</a>
+  </div>
+</div>

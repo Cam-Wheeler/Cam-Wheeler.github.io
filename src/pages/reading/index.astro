@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaperCard from '../../components/PaperCard.astro';
+import { getPapers } from '../../lib/content';
+
+const papers = await getPapers();
+---
+
+<BaseLayout title="Reading">
+  <section class="page-content">
+    <div class="container">
+      <h2>Reading List</h2>
+      <p style="margin-bottom: 2rem;">
+        Papers I'm reading, have read, or plan to read — with notes and discussion.
+      </p>
+      <div class="projects-grid">
+        {papers.map((paper) => <PaperCard paper={paper} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SeriesCard from '../components/SeriesCard.astro';
+import WritingCard from '../components/WritingCard.astro';
+import PaperCard from '../components/PaperCard.astro';
+import { SITE, getPapers, getProjects, getSeries, getWriting } from '../lib/content';
+
+const projects = await getProjects();
+const series = await getSeries();
+// Posts in a series are listed on the series page, not here.
+const standalone = (await getWriting()).filter((piece) => !piece.data.series);
+const papers = await getPapers();
+
+const skills = [
+  {
+    heading: 'Languages I Use',
+    items: ['Python', 'Java', 'C++', 'CUDA', 'Rust', 'SQL'],
+  },
+  {
+    heading: 'Libraries I Use',
+    items: [
+      'PyTorch',
+      'MONAI',
+      'Spring',
+      'Flask',
+      'OpenCV',
+      'Hugging Face',
+      'Pandas / NumPy',
+      'Scikit-Learn',
+      'HydraConf',
+    ],
+  },
+  {
+    heading: 'Tools I Use',
+    items: [
+      'Docker',
+      'Kubernetes',
+      'Slurm',
+      'Kafka / Flink',
+      'Terraform',
+      'GCP / AWS',
+      'GitHub Actions',
+      'Weights & Biases',
+    ],
+  },
+];
+---
+
+<BaseLayout title="Home">
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>Hi, I'm <span class="accent">Cam Wheeler</span></h1>
+      <p class="tagline">{SITE.description}</p>
+      <a href="#projects" class="btn">View My Work</a>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <h2>About Me</h2>
+      <p>
+        I'm a PhD researcher at The University of Edinburgh building explainable multi-organ
+        segmentation pipelines for PET/CT oncology imaging 🩻. My supervisors are Prof. Adriana
+        Tavares and Dr. Eleonora D'Arnese. My work focuses on closing the gap between benchmark
+        performance and real clinical utility in medical image analysis. We aim to build the next
+        generation of multi-organ segmentation systems.
+      </p>
+      <p style="margin-top: 2rem;">Alongside my research, I'm a Teaching Assistant for three courses:</p>
+      <ul style="margin-bottom: 1rem;">
+        <li>
+          ☁️ <strong>Applied Cloud Programming</strong> — Where I teach how we can build cloud-native
+          systems using tools like Kafka and Flink!
+        </li>
+        <li>
+          👀 <strong>Computer Vision</strong> — Where I am often developing baseline code for student
+          coursework.
+        </li>
+        <li>
+          💻 <strong>Informatics Large Practical</strong> — Where we cover topics like REST APIs,
+          Docker, and standard development practice like testing!
+        </li>
+      </ul>
+      <p style="margin-top: 2rem;">
+        When I'm not researching, you'll still find me coding — check out my <a href="#projects"
+          >projects</a
+        > to see what I've been up to 🏗️.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        {
+          skills.map(({ heading, items }) => (
+            <div class="skill-group">
+              <h3>{heading}</h3>
+              <ul>
+                {items.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="writing" class="section">
+    <div class="container">
+      <h2>Things I've Written</h2>
+      <div class="projects-grid">
+        {series.map((s) => <SeriesCard series={s} />)}
+        {standalone.map((piece) => <WritingCard piece={piece} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="reading" class="section">
+    <div class="container">
+      <h2>Reading</h2>
+      <div class="projects-grid">
+        {papers.map((paper) => <PaperCard paper={paper} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Get In Touch</h2>
+      <p style="margin-bottom: 1.5rem;">Interested in working together? Feel free to reach out.</p>
+      <a href={`mailto:${SITE.email}`} class="btn">Email Me</a>
+    </div>
+  </section>
+</BaseLayout>

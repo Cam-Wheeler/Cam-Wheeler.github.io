@@ -1,0 +1,63 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getSeriesParts, getWriting, urlFor } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getWriting();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+// Posts in a series get a "part N of M" header and previous/next links.
+const series = post.data.series ? await getEntry(post.data.series) : undefined;
+const parts = series ? await getSeriesParts(series.id) : [];
+const index = parts.findIndex((part) => part.id === post.id);
+const prev = parts[index - 1];
+const next = parts[index + 1];
+---
+
+<ArticleLayout title={post.data.title}>
+  <Fragment slot="before">
+    {
+      series && (
+        <div class="series-header">
+          <div class="container">
+            <a href={urlFor(series)}>{series.data.title}</a> &middot; part {post.data.part} of{' '}
+            {parts.length}
+          </div>
+        </div>
+      )
+    }
+  </Fragment>
+
+  <Content />
+
+  <Fragment slot="after">
+    {
+      series && (
+        <nav class="series-nav">
+          <div class="container">
+            {prev ? (
+              <a class="series-prev" href={urlFor(prev)}>
+                &larr; {prev.data.title}
+              </a>
+            ) : (
+              <span />
+            )}
+            <a href={urlFor(series)}>All parts</a>
+            {next ? (
+              <a class="series-next" href={urlFor(next)}>
+                {next.data.title} &rarr;
+              </a>
+            ) : (
+              <span />
+            )}
+          </div>
+        </nav>
+      )
+    }
+  </Fragment>
+</ArticleLayout>

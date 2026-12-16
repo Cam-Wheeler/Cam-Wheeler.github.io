@@ -1,0 +1,51 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { countParts, formatMonth, getSeries, getSeriesParts, urlFor } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const allSeries = await getSeries();
+  return allSeries.map((series) => ({ params: { id: series.id }, props: { series } }));
+}
+
+const { series } = Astro.props;
+const { title, description, github } = series.data;
+const { Content } = await render(series);
+const parts = await getSeriesParts(series.id);
+---
+
+<BaseLayout title={title}>
+  <section class="page-content">
+    <div class="container">
+      <p class="series-kicker">Series &middot; {countParts(parts.length)}</p>
+      <h1>{title}</h1>
+      <p class="tagline">{description}</p>
+      {
+        github && (
+          <p>
+            <a href={github} target="_blank" rel="noopener">
+              Source on GitHub &rarr;
+            </a>
+          </p>
+        )
+      }
+
+      <Content />
+
+      <ol class="series-list">
+        {
+          parts.map((part) => (
+            <li>
+              <span class="series-num">{part.data.part}</span>
+              <div>
+                <a href={urlFor(part)}>{part.data.title}</a>
+                <p>{part.data.description}</p>
+                <span class="paper-meta">{formatMonth(part.data.date)}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tags from './Tags.astro';
+import { urlFor } from '../lib/content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, description, tags, github, live, series } = project.data;
+---
+
+<div class="project-card">
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <Tags tags={tags} />
+  <div class="project-links">
+    {github && <a href={github} target="_blank" rel="noopener">Source</a>}
+    {live && <a href={live} target="_blank" rel="noopener">Live</a>}
+    {
+      series ? (
+        <a href={urlFor(series)}>Write-up &rarr;</a>
+      ) : (
+        <a href={urlFor(project)}>Details &rarr;</a>
+      )
+    }
+  </div>
+</div>
