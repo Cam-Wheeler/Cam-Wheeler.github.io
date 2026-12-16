@@ -1,0 +1,21 @@
+---
+// A Markdown page (project, paper notes, post) in the narrow reading column.
+// The `before` and `after` slots sit outside the column (used for series navigation).
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <slot name="before" />
+  <section class="page-content">
+    <div class="container">
+      <slot />
+    </div>
+  </section>
+  <slot name="after" />
+</BaseLayout>

@@ -1,6 +1,8 @@
+# Astro
+node_modules/
+dist/
+.astro/
+
+# Old Jekyll output, in case it is still on disk
 _site/
-.sass-cache/
 .jekyll-cache/
-.jekyll-metadata
-vendor/
-.bundle/
